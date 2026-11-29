@@ -65,6 +65,8 @@ My hands-on DevOps learning journey: Linux, Git, Networking, Nginx, Docker, Dock
 | 55 | Terraform Remote State & Locking (S3 & DynamoDB) | [Day-55](./Day-55) |
 | 56 | Terraform Workspaces & Multi-Environment Setup | [Day-56](./Day-56) |
 | 57 | Terraform Functions & Expressions | [Day-57](./Day-57-Terraforn-expressions) |
+| 58 | Terraform Variable Validation & Input Checks | [Day-58](./Day-58-Terraform-validation) |
+| 59 | Terraform CI/CD with GitHub Actions | [Day-59](./Day-59-Terraform-CICD) |
 
 ## Skills I am building
 
