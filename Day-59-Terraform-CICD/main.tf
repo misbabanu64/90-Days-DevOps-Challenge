@@ -8,7 +8,8 @@ terraform {
 }
 
 variable "environment" {
-  type = string
+  type    = string
+  default = "dev"
 
   validation {
     condition     = contains(["dev", "test", "prod"], var.environment)
