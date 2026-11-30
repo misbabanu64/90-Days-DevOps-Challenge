@@ -13,7 +13,7 @@ Build a GitOps-ready Kubernetes configuration repository using **Kustomize** ove
 
 ## Repository Structure
 
-    day60-gitops-argocd/
+    Day-60-gitops-argocd/
     ├── base/
     │   ├── deployment.yaml          # Core Nginx Deployment manifest (1 replica)
     │   ├── service.yaml             # Core ClusterIP Service manifest (Port 80)
@@ -83,7 +83,7 @@ In production EKS GitOps platforms, CI (GitHub Actions) builds and pushes the co
       source:
         repoURL: https://github.com/misbabanu64/90-Days-DevOps-Challenge.git
         targetRevision: main
-        path: day60-gitops-argocd/overlays/dev
+        path: Day-60-gitops-argocd/overlays/dev
       destination:
         server: https://kubernetes.default.svc
         namespace: dev
@@ -131,7 +131,7 @@ Commands executed:
 ![Offline Validation Output](screenshots/03-offline-validation.png)
 
 **How ArgoCD Reconciles Configuration Drift (`selfHeal: true`):**
-1. **Desired State Sync:** ArgoCD pulls `day60-gitops-argocd/overlays/dev` from the `main` branch and deploys `dev-web-app` with `replicas: 1` into the `dev` namespace.
+1. **Desired State Sync:** ArgoCD pulls `Day-60-gitops-argocd/overlays/dev` from the `main` branch and deploys `dev-web-app` with `replicas: 1` into the `dev` namespace.
 2. **Manual Drift Event:** If an engineer manually alters the live cluster using `kubectl scale deployment dev-web-app -n dev --replicas=4`, the live state diverges from Git.
 3. **Detection (`OutOfSync`):** ArgoCD's application controller continuously compares live cluster resources against the Git commit state and flags the resource status as `OutOfSync`.
 4. **Automatic Remediation:** Because `selfHeal: true` is configured under `syncPolicy.automated`, ArgoCD immediately triggers an automated reconciliation sync and scales `dev-web-app` back down to `1` replica without manual intervention.

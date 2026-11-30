@@ -8,7 +8,7 @@ spec:
   source:
     repoURL: https://github.com/misbabanu64/90-Days-DevOps-Challenge.git
     targetRevision: main
-    path: day60-gitops-argocd/overlays/dev
+    path: Day-60-gitops-argocd/overlays/dev
   destination:
     server: https://kubernetes.default.svc
     namespace: dev
