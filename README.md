@@ -2,7 +2,7 @@
 
 My hands-on DevOps learning journey: Linux, Git, Networking, Nginx, Docker, Docker Compose and Container Security. Every day has its own folder with commands, evidence (screenshots/reports) and a README explaining what I did and learned.
 
-**Status:** Day 57 of 90 completed 🚀
+**Status:** Day 65 of 90 completed 🚀
 
 ## Progress
 
@@ -67,10 +67,16 @@ My hands-on DevOps learning journey: Linux, Git, Networking, Nginx, Docker, Dock
 | 57 | Terraform Functions & Expressions | [Day-57](./Day-57-Terraforn-expressions) |
 | 58 | Terraform Variable Validation & Input Checks | [Day-58](./Day-58-Terraform-validation) |
 | 59 | Terraform CI/CD with GitHub Actions | [Day-59](./Day-59-Terraform-CICD) |
+| 60 | Terraform AWS Capstone: Multi-Tier Infrastructure | [Day-60](./Day-60) |
+| 61 | Observability Fundamentals: Prometheus & Metrics | [Day-61](./Day-61) |
+| 62 | Grafana Dashboards & Alerting | [Day-62](./Day-62) |
+| 63 | Centralized Logging with Loki & Promtail | [Day-63](./Day-63) |
+| 64 | Full-Stack Observability: Metrics & Logs Correlation | [Day-64](./Day-64) |
+| 65 | OpenTelemetry & Distributed Tracing | [Day-65](./Day-65-opentelemetry-tracing) |
 
 ## Skills I am building
 
-Linux | Git | Networking | Nginx | Docker | Docker Compose | Trivy / DevSecOps | AWS (VPC, IAM, S3, RDS, EKS, ALB) | CI/CD | Kubernetes | Terraform
+Linux | Git | Networking | Nginx | Docker | Docker Compose | Trivy / DevSecOps | AWS (VPC, IAM, S3, RDS, EKS, ALB) | CI/CD | Kubernetes | Terraform | Grafana
 
 ## How each day is organised
 
