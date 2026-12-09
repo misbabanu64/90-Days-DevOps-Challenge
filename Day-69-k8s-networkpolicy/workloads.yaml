@@ -1,0 +1,56 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: netpol-lab
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: backend
+  namespace: netpol-lab
+  labels:
+    role: backend
+spec:
+  containers:
+  - name: nginx
+    image: nginxinc/nginx-unprivileged:1.27-alpine
+    ports:
+    - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend-svc
+  namespace: netpol-lab
+spec:
+  selector:
+    role: backend
+  ports:
+  - port: 80
+    targetPort: 8080
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: frontend
+  namespace: netpol-lab
+  labels:
+    role: frontend
+spec:
+  containers:
+  - name: client
+    image: busybox:1.36
+    command: ["sleep", "3600"]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: intruder
+  namespace: netpol-lab
+  labels:
+    role: untrusted
+spec:
+  containers:
+  - name: client
+    image: busybox:1.36
+    command: ["sleep", "3600"]
