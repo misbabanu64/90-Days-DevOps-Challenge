@@ -2,7 +2,7 @@
 
 My hands-on DevOps learning journey: Linux, Git, Networking, Nginx, Docker, Docker Compose and Container Security. Every day has its own folder with commands, evidence (screenshots/reports) and a README explaining what I did and learned.
 
-**Status:** Day 65 of 90 completed 🚀
+**Status:** Day 70 of 90 completed 🚀
 
 ## Progress
 
@@ -73,6 +73,11 @@ My hands-on DevOps learning journey: Linux, Git, Networking, Nginx, Docker, Dock
 | 63 | Centralized Logging with Loki & Promtail | [Day-63](./Day-63) |
 | 64 | Full-Stack Observability: Metrics & Logs Correlation | [Day-64](./Day-64) |
 | 65 | OpenTelemetry & Distributed Tracing | [Day-65](./Day-65-opentelemetry-tracing) |
+| 66 | DevSecOps Fundamentals: Shift-Left Security & Gitleaks | [Day-66](./Day-66) |
+| 67 | Container Image Vulnerability Scanning with Trivy | [Day-67](./Day-67) |
+| 68 | Kubernetes RBAC & Least Privilege Access Control | [Day-68](./Day-68) |
+| 69 | Kubernetes NetworkPolicies & Zero-Trust Pod Isolation | [Day-69](./Day-69) |
+| 70 | Policy-as-Code with Kyverno & Runtime Security with Falco | [Day-70](./Day-70-kyverno-falco) |
 
 ## Skills I am building
 
