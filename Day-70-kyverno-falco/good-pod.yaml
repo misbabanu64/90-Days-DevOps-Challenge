@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: compliant-pod
+spec:
+  containers:
+    - name: app
+      image: nginxinc/nginx-unprivileged:1.27-alpine
+      securityContext:
+        runAsNonRoot: true
+      resources:
+        limits:
+          cpu: "200m"
+          memory: "128Mi"
