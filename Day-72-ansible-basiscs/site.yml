@@ -1,0 +1,31 @@
+---
+- name: Configure local application workspace
+  hosts: local_servers
+  gather_facts: true
+  vars:
+    app_name: winter-arc-api
+    app_env: dev
+    app_port: 8080
+    base_dir: "{{ playbook_dir }}/output"
+
+  tasks:
+    - name: Ensure application directories exist
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        mode: "0755"
+      loop:
+        - "{{ base_dir }}/config"
+        - "{{ base_dir }}/logs"
+
+    - name: Render application config from Jinja2 template
+      ansible.builtin.template:
+        src: templates/app.conf.j2
+        dest: "{{ base_dir }}/config/app.conf"
+        mode: "0644"
+      notify: Log config reload
+
+  handlers:
+    - name: Log config reload
+      ansible.builtin.debug:
+        msg: "Configuration changed - triggering service reload handler!"
