@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: day74-postgres
+    environment:
+      - POSTGRES_USER=appuser
+      - POSTGRES_PASSWORD=localdevpass
+      - POSTGRES_DB=ordersdb
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backups:/backups
+
+volumes:
+  pgdata:
