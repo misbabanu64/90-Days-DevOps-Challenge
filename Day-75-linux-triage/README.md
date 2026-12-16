@@ -15,19 +15,27 @@ Executed diagnostic commands locally on Ubuntu (WSL2) to build muscle memory for
 * **Top Resource Processes:** Identified top CPU and memory consumers via `ps aux --sort=-%cpu | head -n 6` and `ps aux --sort=-%mem | head -n 6`.
 * **Port Conflict Simulation:** Started a temporary HTTP listener on port `8089` (`python3 -m http.server 8089`), located its PID using `ss -tulnp | grep 8089`, and terminated it gracefully using `kill -TERM <PID>` instead of `kill -9`.
 
-### Evidence & Terminal Outputs
-* **Triage Part 1 (Load, Memory & Disk):** `screenshots/01-linux-triage-part1.png`
-* **Triage Part 2 (Inodes, Processes & Sockets):** `screenshots/02-linux-triage-part2.png`
-* **Port Conflict Drill (`ss` & `kill -TERM`):** `screenshots/03-port-conflict-drill.png`
+---
+
+## 2. Terminal Outputs & Evidence
+
+### A. Linux 60-Second Triage — Part 1 (Load, Memory & Disk Space)
+![Linux Triage Part 1](screenshots/01-linux-triage-part1.png)
+
+### B. Linux 60-Second Triage — Part 2 (Inodes, Top Processes & Listening Ports)
+![Linux Triage Part 2](screenshots/02-linux-triage-part2.png)
+
+### C. Port Conflict Simulation (`ss` & `kill -TERM`)
+![Port Conflict Drill](screenshots/03-port-conflict-drill.png)
 
 ---
 
-## 2. Blameless Incident Postmortem
+## 3. Blameless Incident Postmortem
 A complete 5-section blameless incident postmortem covering a simulated production inode-exhaustion outage (Summary & Impact, Timeline, Root Cause, What Went Well / What Went Wrong, and Action Items) is documented in [`postmortem.md`](./postmortem.md).
 
 ---
 
-## 3. Two-Minute STAR Interview Story
+## 4. Two-Minute STAR Interview Story
 
 * **Situation:** During peak hours, a production web server began returning HTTP 500 errors, blocking ~30% of users from uploading files or logging in.
 * **Task:** As the on-call engineer, I needed to diagnose the root cause without rebooting the server and restore service availability quickly.
@@ -36,7 +44,7 @@ A complete 5-section blameless incident postmortem covering a simulated producti
 
 ---
 
-## 4. Key Troubleshooting Concepts (Submission Checklist)
+## 5. Key Troubleshooting Concepts (Submission Checklist)
 
 ### Q1. Why can a Linux server report *"No space left on device"* even when `df -h` shows 40% free disk space?
 1. **Inode Exhaustion (`df -i` = 100%):** Every file in a Linux filesystem requires an inode to store metadata (permissions, ownership, block pointers). If an application generates millions of tiny files, all available inodes are consumed even when gigabytes of block storage remain free.
@@ -48,7 +56,7 @@ A complete 5-section blameless incident postmortem covering a simulated producti
 
 ---
 
-## 5. Linux Troubleshooting Quick-Reference Playbook
+## 6. Linux Troubleshooting Quick-Reference Playbook
 
 | Symptom | First Commands to Run | Common Root Causes |
 | :--- | :--- | :--- |
@@ -59,6 +67,6 @@ A complete 5-section blameless incident postmortem covering a simulated producti
 
 ---
 
-## 6. Cleanup & Safety Verification
+## 7. Cleanup & Safety Verification
 * Verified that the temporary `python3 -m http.server 8089` listener was gracefully terminated via `kill -TERM` and port `8089` is completely free.
 * Zero AWS or cloud resources were provisioned during this lab.
