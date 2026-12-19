@@ -1,0 +1,69 @@
+name: Hardened CI Pipeline (GitOps)
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: read
+  id-token: write        # Required for OIDC authentication (no static keys)
+
+env:
+  AWS_REGION: ap-southeast-2
+  ECR_REPOSITORY: myapp
+  IMAGE_TAG: ${{ github.sha }}
+
+jobs:
+  build-scan-push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository (pinned SHA/version)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Secret scan with Gitleaks
+        uses: gitleaks/gitleaks-action@cb7149e136976c114b70059260d5044572d4455d # v2.3.7
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Configure AWS credentials via OIDC
+        uses: aws-actions/configure-aws-credentials@e3dd6a429d7300a6a4c196c26e071d4dbac1b41e # v4.0.2
+        with:
+          role-to-assume: ${{ secrets.AWS_OIDC_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Login to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@062b18b96a7aff071d4dc91bc00c4c1a7945b076 # v2.0.1
+
+      - name: Build container image with immutable Git SHA
+        run: |
+          IMAGE_URI="${{ steps.login-ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}:${{ env.IMAGE_TAG }}"
+          docker build -t "$IMAGE_URI" .
+
+      - name: Scan image with Trivy (fail on CRITICAL/HIGH)
+        uses: aquasecurity/trivy-action@915b19bbe73b92a6cf82a1bc12b087c9a19a5fe2 # 0.28.0
+        with:
+          image-ref: "${{ steps.login-ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}:${{ env.IMAGE_TAG }}"
+          format: table
+          exit-code: "1"
+          ignore-unfixed: true
+          severity: "CRITICAL,HIGH"
+
+      - name: Push immutable image to ECR
+        run: |
+          IMAGE_URI="${{ steps.login-ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}:${{ env.IMAGE_TAG }}"
+          docker push "$IMAGE_URI"
+
+      - name: Sign image with Cosign (keyless OIDC)
+        uses: sigstore/cosign-installer@3454372f43399081b70492059373f5b4a7969102 # v3.7.0
+      - run: |
+          IMAGE_URI="${{ steps.login-ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}:${{ env.IMAGE_TAG }}"
+          cosign sign --yes "$IMAGE_URI"
+
+      - name: Update GitOps config repo (dev overlay for ArgoCD sync)
+        run: |
+          echo "Updating GitOps repo image tag to ${{ env.IMAGE_TAG }} for ArgoCD pull-based sync"
+          # In production: clone gitops-repo, run kustomize edit set image / sed, commit & push
