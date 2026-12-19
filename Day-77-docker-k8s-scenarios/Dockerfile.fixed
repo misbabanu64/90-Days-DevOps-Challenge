@@ -1,0 +1,22 @@
+# Stage 1: Install production dependencies
+FROM node:20.18-alpine AS builder
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --omit=dev
+
+# Stage 2: Minimal runtime image
+FROM node:20.18-alpine
+WORKDIR /app
+ENV NODE_ENV=production
+
+# Copy only production dependencies and application code with non-root ownership
+COPY --from=builder --chown=node:node /app/node_modules ./node_modules
+COPY --chown=node:node . .
+
+# Run as non-root user
+USER node
+
+EXPOSE 3000
+
+# Use exec form so PID 1 receives SIGTERM directly for graceful shutdown
+CMD ["node", "server.js"]
