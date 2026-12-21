@@ -1,0 +1,49 @@
+# Redesigned Symptom-Based Alerting Strategy (Day 80 - Scenario Drill 2)
+# Goal: Eliminate alert fatigue by paging ONLY on user-facing symptoms,
+# and downgrading sustained resource saturation to non-paging warnings.
+
+groups:
+  - name: checkout-api-slo-alerts
+    rules:
+      # 1. CRITICAL (Page) - User-Facing Symptom: High 5xx Error Ratio (SLO Burn Rate)
+      - alert: CheckoutHighErrorRate
+        expr: |
+          (
+            sum(rate(http_requests_total{service="checkout-api", status=~"5.."}[5m]))
+            /
+            sum(rate(http_requests_total{service="checkout-api"}[5m]))
+          ) > 0.02
+        for: 5m
+        labels:
+          severity: critical
+          service: checkout-api
+        annotations:
+          summary: "Checkout API 5xx error rate is above 2% (SLO at risk)"
+          description: "More than 2% of requests to checkout-api have returned 5xx errors for 5 consecutive minutes. Check recent deploys and Loki logs."
+
+      # 2. CRITICAL (Page) - User-Facing Symptom: High p99 Latency
+      - alert: CheckoutHighP99Latency
+        expr: |
+          histogram_quantile(
+            0.99,
+            sum(rate(http_request_duration_seconds_bucket{service="checkout-api"}[5m])) by (le)
+          ) > 0.5
+        for: 5m
+        labels:
+          severity: critical
+          service: checkout-api
+        annotations:
+          summary: "Checkout API p99 latency > 500ms"
+          description: "p99 latency on checkout-api has exceeded 500ms for 5 minutes. Inspect OpenTelemetry traces and downstream DB spans."
+
+      # 3. WARNING (No Page / Ticket) - Cause-Based Saturation for Capacity Planning
+      - alert: CheckoutSustainedHighCPU
+        expr: |
+          sum(rate(container_cpu_usage_seconds_total{pod=~"checkout-api.*"}[5m])) by (pod) > 0.70
+        for: 15m
+        labels:
+          severity: warning
+          service: checkout-api
+        annotations:
+          summary: "Sustained high CPU on {{ $labels.pod }}"
+          description: "Pod CPU usage stayed above 70% for 15 minutes. No immediate page—create a ticket or review HPA/capacity limits."
