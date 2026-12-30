@@ -2,7 +2,7 @@
 
 My hands-on DevOps learning journey: Linux, Git, Networking, Nginx, Docker, Docker Compose and Container Security. Every day has its own folder with commands, evidence (screenshots/reports) and a README explaining what I did and learned.
 
-**Status:** Day 70 of 90 completed 🚀
+**Status:** Day 90 of 90 completed 🚀
 
 ## Progress
 
@@ -78,14 +78,38 @@ My hands-on DevOps learning journey: Linux, Git, Networking, Nginx, Docker, Dock
 | 68 | Kubernetes RBAC & Least Privilege Access Control | [Day-68](./Day-68) |
 | 69 | Kubernetes NetworkPolicies & Zero-Trust Pod Isolation | [Day-69](./Day-69) |
 | 70 | Policy-as-Code with Kyverno & Runtime Security with Falco | [Day-70](./Day-70-kyverno-falco) |
+| 71 | Supply Chain Security: SBOM & Image Signing (Cosign) | [Day-71](./Day-71) |
+| 72 | Secrets Management with HashiCorp Vault & External Secrets | [Day-72](./Day-72) |
+| 73 | SAST & DAST in CI/CD (SonarQube & OWASP ZAP) | [Day-73](./Day-73) |
+| 74 | GitOps Fundamentals with ArgoCD | [Day-74](./Day-74) |
+| 75 | Progressive Delivery: Canary & Blue-Green Deployments (Argo Rollouts) | [Day-75](./Day-75) |
+| 76 | Service Mesh Basics with Istio (Traffic Management & mTLS) | [Day-76](./Day-76) |
+| 77 | Kubernetes Autoscaling: HPA, VPA & Cluster Autoscaler | [Day-77](./Day-77) |
+| 78 | Cloud Cost Optimization (FinOps) & Resource Right-Sizing | [Day-78](./Day-78) |
+| 79 | Multi-Region High Availability & Disaster Recovery | [Day-79](./Day-79) |
+| 80 | Chaos Engineering Basics (LitmusChaos / Fault Injection) | [Day-80](./Day-80) |
+| 81 | Production Incident Response, Runbooks & Post-Mortems | [Day-81](./Day-81) |
+| 82 | SLO, SLI & Error Budgets (Site Reliability Engineering) | [Day-82](./Day-82) |
+| 83 | Database Operations in Kubernetes & Automated Backups (Velero) | [Day-83](./Day-83) |
+| 84 | Internal Developer Platform (IDP) & Self-Service Templates | [Day-84](./Day-84) |
+| 85 | Capstone Planning: Architecture Design & Repo Setup | [Day-85](./Day-85) |
+| 86 | Capstone Part 1: Terraform AWS Infrastructure Provisioning | [Day-86](./Day-86) |
+| 87 | Capstone Part 2: Containerization, CI/CD & Security Scans | [Day-87](./Day-87) |
+| 88 | Capstone Part 3: Kubernetes Deployment & ArgoCD GitOps | [Day-88](./Day-88) |
+| 89 | Capstone Part 4: Monitoring, Logging & Alerting Setup | [Day-89](./Day-89) |
+| 90 | Capstone Final: Live Demo, Documentation & 90-Day Wrap-Up | [Day-90](./Day-90) |
 
 ## Skills I am building
 
-Linux | Git | Networking | Nginx | Docker | Docker Compose | Trivy / DevSecOps | AWS (VPC, IAM, S3, RDS, EKS, ALB) | CI/CD | Kubernetes | Terraform | Grafana
+## Skills I have built
+
+Linux | Git | Networking | Nginx | Docker | Docker Compose | Kubernetes | Helm | Terraform | AWS (VPC, IAM, S3, RDS, EKS, ALB) | CI/CD (GitHub Actions) | GitOps (ArgoCD) | Prometheus | Grafana | Loki | OpenTelemetry | DevSecOps (Trivy, Gitleaks, Kyverno, Falco, Cosign, Vault) | SRE & FinOps
 
 ## How each day is organised
 
 Each `Day-XX` folder contains the code or configs, an `evidence/` folder with screenshots or reports, and a README with commands, observations and troubleshooting. 
+
+Learning in public, 90 days strong. 🚀
 
 ## Connect
 
